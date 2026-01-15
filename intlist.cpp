@@ -157,6 +157,9 @@ int IntList::count() const {
 //Assignment operator should copy the list from the source
 //to this list, deleting/replacing any existing nodes
 IntList& IntList::operator=(const IntList& source){
+    if(this == &source){
+        return *this;
+    }
     Node* curr = head;
     while(curr){
         Node* temp = curr -> next;
@@ -165,12 +168,12 @@ IntList& IntList::operator=(const IntList& source){
     }
     head = nullptr;
     tail = nullptr;
+
     Node* current = source.head;
     while(current){
         push_back(current->info);
         current = current -> next;
     }
-    tail = current;
 
     return *this;
 }
