@@ -36,6 +36,8 @@ private:
         int info;
         Node* next;
     };
+    
+    //Node(int value);
 
     Node* head; // pointer to head node
     Node* tail; // pointer to the tail node
